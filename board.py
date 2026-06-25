@@ -33,8 +33,15 @@ class Board:
     def is_checked(self, w_king_row, w_king_column, b_king_row, b_king_column, colour):
         if colour.lower().strip() == "black":
             for row in self.grid:
-                pass
-
-print("a")
-print("\033[H\033[2J", end="")
-print("b")
+                for column in row:
+                    if column == "♖":
+                        if self.is_square_empty(w_king_row, w_king_column):
+                            return False
+                        elif w_king_row == row and w_king_column > column:
+                            return True
+                        elif w_king_row == row and w_king_column < column:
+                            return True
+                        elif w_king_column == column and w_king_row > row:
+                            return True
+                        elif w_king_column == column and w_king_row < row:
+                            return True
